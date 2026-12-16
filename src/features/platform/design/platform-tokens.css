@@ -1,0 +1,428 @@
+/* Platform design tokens - the single source for the admin surface.
+   Scoped to .pf so the rest of the product is untouched. */
+
+.pf {
+  /* accent: one colour from the droo identity, used for primary action + active state only */
+  --pf-accent: 14 90% 53%;
+  --pf-accent-ink: 0 0% 100%;
+  --pf-accent-soft: 14 90% 96%;
+
+  /* neutrals */
+  --pf-ink: 222 24% 12%;
+  --pf-ink-2: 222 12% 34%;
+  --pf-ink-3: 222 10% 52%;
+  --pf-line: 220 16% 91%;
+  --pf-line-strong: 220 14% 84%;
+  --pf-surface: 0 0% 100%;
+  --pf-canvas: 220 24% 98%;
+
+  /* one spacing scale: 4 / 8 / 12 / 16 / 24 / 32 */
+  --pf-1: 4px;
+  --pf-2: 8px;
+  --pf-3: 12px;
+  --pf-4: 16px;
+  --pf-6: 24px;
+  --pf-8: 32px;
+
+  --pf-radius: 12px;
+  --pf-radius-sm: 8px;
+
+  /* two weights only */
+  --pf-w-regular: 400;
+  --pf-w-strong: 600;
+
+  --pf-font-ar: "Noto Naskh Arabic", "Segoe UI", "Tahoma", system-ui, sans-serif;
+  --pf-font: var(--pf-font-ar);
+
+  color: hsl(var(--pf-ink));
+  font-family: var(--pf-font);
+  line-height: 1.7;
+  font-weight: var(--pf-w-regular);
+  background: hsl(var(--pf-canvas));
+}
+
+.pf :where(h1, h2, h3, p, span, button, td, th, a) {
+  letter-spacing: 0;
+}
+
+/* ---------- shell ---------- */
+.pf-topbar {
+  background: hsl(var(--pf-surface));
+  border-block-end: 1px solid hsl(var(--pf-line));
+  padding-inline: var(--pf-6);
+  padding-block: var(--pf-3);
+}
+
+.pf-search {
+  background: hsl(var(--pf-canvas));
+  border: 1px solid hsl(var(--pf-line));
+  border-radius: var(--pf-radius-sm);
+  padding: var(--pf-2) var(--pf-3);
+  font-size: 13px;
+  min-width: 260px;
+}
+.pf-search:focus-visible {
+  outline: 2px solid hsl(var(--pf-accent) / 0.35);
+  outline-offset: 1px;
+}
+
+.pf-context {
+  border: 1px solid hsl(var(--pf-line));
+  border-radius: 999px;
+  padding: 2px var(--pf-3);
+  font-size: 12px;
+  color: hsl(var(--pf-ink-2));
+}
+
+/* ---------- sidebar ---------- */
+.pf-sidebar {
+  background: hsl(var(--pf-surface));
+  border-inline-end: 1px solid hsl(var(--pf-line));
+}
+
+.pf-sidebar__brand {
+  padding: var(--pf-4) var(--pf-4) var(--pf-3);
+  border-block-end: 1px solid hsl(var(--pf-line));
+}
+
+.pf-nav-group__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--pf-2) var(--pf-3);
+  font-size: 11px;
+  font-weight: var(--pf-w-strong);
+  color: hsl(var(--pf-ink-3));
+  text-transform: none;
+  border-radius: var(--pf-radius-sm);
+}
+.pf-nav-group__label:hover {
+  background: hsl(var(--pf-canvas));
+  color: hsl(var(--pf-ink-2));
+}
+
+.pf-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-2);
+  padding: var(--pf-2) var(--pf-3);
+  border-radius: var(--pf-radius-sm);
+  font-size: 13.5px;
+  font-weight: var(--pf-w-regular);
+  color: hsl(var(--pf-ink-2));
+  position: relative;
+  min-height: 38px;
+}
+.pf-nav-item:hover {
+  background: hsl(var(--pf-canvas));
+  color: hsl(var(--pf-ink));
+}
+
+/* unmistakable current page: filled accent, white text, accent bar on the leading edge */
+.pf-nav-item[data-active="true"] {
+  background: hsl(var(--pf-accent));
+  color: hsl(var(--pf-accent-ink));
+  font-weight: var(--pf-w-strong);
+}
+/* collapsed rail: the active item is a filled accent square behind the icon */
+.pf-sidebar--collapsed .pf-nav-item[data-active="true"] {
+  background: hsl(var(--pf-accent));
+  color: hsl(var(--pf-accent-ink));
+  box-shadow: 0 0 0 2px hsl(var(--pf-accent) / 0.25);
+}
+.pf-sidebar--collapsed .pf-nav-item[data-active="true"]::before {
+  content: none;
+}
+
+.pf-nav-item[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  /* inside the pill: at -8px the bar was clipped by the rail edge in RTL */
+  inset-inline-start: 4px;
+  inset-block: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: hsl(var(--pf-accent));
+}
+
+.pf-nav-badge {
+  margin-inline-start: auto;
+  min-width: 20px;
+  height: 18px;
+  border-radius: 999px;
+  padding-inline: 6px;
+  font-size: 11px;
+  font-weight: var(--pf-w-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--pf-accent-soft));
+  color: hsl(var(--pf-accent));
+}
+.pf-nav-item[data-active="true"] .pf-nav-badge {
+  background: hsl(var(--pf-accent-ink) / 0.22);
+  color: hsl(var(--pf-accent-ink));
+}
+
+/* ---------- content ---------- */
+.pf-page {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--pf-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-6);
+}
+
+.pf-page__title {
+  font-size: 22px;
+  font-weight: var(--pf-w-strong);
+  line-height: 1.4;
+}
+.pf-page__sub {
+  font-size: 13px;
+  color: hsl(var(--pf-ink-3));
+}
+
+.pf-card {
+  background: hsl(var(--pf-surface));
+  border: 1px solid hsl(var(--pf-line));
+  border-radius: var(--pf-radius);
+}
+
+.pf-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf-3);
+  padding: var(--pf-4);
+  border-block-end: 1px solid hsl(var(--pf-line));
+}
+
+.pf-section-title {
+  font-size: 12px;
+  font-weight: var(--pf-w-strong);
+  color: hsl(var(--pf-ink-3));
+}
+
+/* KPI: value, the basis it is measured against, and a delta */
+.pf-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pf-2);
+  padding: var(--pf-4);
+  background: hsl(var(--pf-surface));
+  border: 1px solid hsl(var(--pf-line));
+  border-radius: var(--pf-radius);
+}
+.pf-kpi__label {
+  font-size: 12px;
+  color: hsl(var(--pf-ink-3));
+  font-weight: var(--pf-w-regular);
+}
+.pf-kpi__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pf-2);
+}
+.pf-kpi__value {
+  font-size: 30px;
+  font-weight: var(--pf-w-strong);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.pf-kpi__basis {
+  font-size: 11.5px;
+  color: hsl(var(--pf-ink-3));
+}
+.pf-delta {
+  font-size: 11.5px;
+  font-weight: var(--pf-w-strong);
+  font-variant-numeric: tabular-nums;
+}
+.pf-delta--up { color: hsl(150 55% 32%); }
+.pf-delta--down { color: hsl(0 65% 48%); }
+.pf-delta--flat { color: hsl(var(--pf-ink-3)); }
+
+/* ---------- table ---------- */
+.pf-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+}
+.pf-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: hsl(var(--pf-canvas));
+  color: hsl(var(--pf-ink-3));
+  font-size: 11.5px;
+  font-weight: var(--pf-w-strong);
+  text-align: start;
+  padding: var(--pf-3) var(--pf-4);
+  border-block-end: 1px solid hsl(var(--pf-line));
+  white-space: nowrap;
+}
+.pf-table tbody td {
+  padding: var(--pf-3) var(--pf-4);
+  border-block-end: 1px solid hsl(var(--pf-line));
+  vertical-align: middle;
+}
+.pf-table tbody tr:hover td {
+  background: hsl(var(--pf-canvas));
+}
+.pf-table .pf-num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- empty state ---------- */
+.pf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pf-2);
+  padding: var(--pf-8) var(--pf-6);
+  text-align: center;
+}
+.pf-empty__title {
+  font-size: 14px;
+  font-weight: var(--pf-w-strong);
+}
+.pf-empty__body {
+  font-size: 12.5px;
+  color: hsl(var(--pf-ink-3));
+  max-width: 46ch;
+}
+
+/* ---------- buttons ---------- */
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-2);
+  height: 36px;
+  padding-inline: var(--pf-4);
+  border-radius: var(--pf-radius-sm);
+  font-size: 13px;
+  font-weight: var(--pf-w-strong);
+  border: 1px solid hsl(var(--pf-line-strong));
+  background: hsl(var(--pf-surface));
+  color: hsl(var(--pf-ink));
+}
+.pf-btn--primary {
+  background: hsl(var(--pf-accent));
+  border-color: hsl(var(--pf-accent));
+  color: hsl(var(--pf-accent-ink));
+}
+.pf-btn--danger {
+  border-color: hsl(0 65% 48% / 0.4);
+  color: hsl(0 65% 48%);
+}
+.pf-btn--danger:hover { background: hsl(0 65% 48% / 0.08); }
+.pf-btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: hsl(var(--pf-ink-2));
+}
+.pf-btn--quiet:hover { background: hsl(var(--pf-canvas)); }
+.pf-btn:disabled { opacity: 0.5; }
+
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 1px var(--pf-2);
+  font-size: 11.5px;
+  border: 1px solid hsl(var(--pf-line-strong));
+  color: hsl(var(--pf-ink-2));
+}
+
+/* shadcn/ui token layer - the one place the admin theme is defined.
+   Light and dark, one accent (droo orange) for the primary action and the
+   active nav state only; everything else neutral. */
+.pf {
+  --background: 0 0% 100%;
+  --foreground: 222 24% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 24% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 24% 12%;
+  --primary: 14 90% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 20% 96%;
+  --secondary-foreground: 222 24% 12%;
+  --muted: 220 20% 96%;
+  --muted-foreground: 222 10% 45%;
+  --accent: 220 20% 96%;
+  --accent-foreground: 222 24% 12%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 16% 91%;
+  --input: 220 16% 91%;
+  --ring: 14 90% 53%;
+  --radius: 12px;
+}
+
+.pf.dark,
+.dark .pf {
+  --background: 224 24% 8%;
+  --foreground: 210 20% 96%;
+  --card: 224 22% 11%;
+  --card-foreground: 210 20% 96%;
+  --popover: 224 22% 11%;
+  --popover-foreground: 210 20% 96%;
+  --primary: 14 90% 58%;
+  --primary-foreground: 224 24% 8%;
+  --secondary: 224 16% 18%;
+  --secondary-foreground: 210 20% 96%;
+  --muted: 224 16% 18%;
+  --muted-foreground: 218 12% 66%;
+  --accent: 224 16% 18%;
+  --accent-foreground: 210 20% 96%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 224 14% 22%;
+  --input: 224 14% 22%;
+  --ring: 14 90% 58%;
+}
+
+/* Converted screens: every table inside a tokenised page inherits the dense
+   treatment, and a colspan cell (the "no records" case) reads as an empty
+   state instead of a lonely line of text. */
+.pf-page table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+}
+.pf-page table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: hsl(var(--pf-canvas));
+  color: hsl(var(--pf-ink-3));
+  font-size: 11.5px;
+  font-weight: var(--pf-w-strong);
+  text-align: start;
+  padding: var(--pf-3) var(--pf-4);
+  border-block-end: 1px solid hsl(var(--pf-line));
+  white-space: nowrap;
+}
+.pf-page table tbody td {
+  padding: var(--pf-3) var(--pf-4);
+  border-block-end: 1px solid hsl(var(--pf-line));
+  vertical-align: middle;
+}
+.pf-page table tbody tr:hover td {
+  background: hsl(var(--pf-canvas));
+}
+.pf-page table tbody td[colspan] {
+  text-align: center;
+  padding: var(--pf-8) var(--pf-6);
+  color: hsl(var(--pf-ink-3));
+  font-size: 13px;
+  line-height: 1.8;
+}
